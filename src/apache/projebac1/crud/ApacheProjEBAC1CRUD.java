@@ -14,7 +14,8 @@ public class ApacheProjEBAC1CRUD {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        MainJFrame screen = new MainJFrame();
+        screen.setVisible(true);
     }
     
 }
