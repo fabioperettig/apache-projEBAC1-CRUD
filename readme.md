@@ -1,5 +1,8 @@
 # Ebac project 001 – CRUD system
 
+[![License](https://img.shields.io/badge/Apache-NetBeans.28-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
+
 A Java-based user management system featuring a Swing graphical interface via Apache NetBeans. It provides full CRUD capabilities, allowing admins to Create, Read, Update, and Delete user data. The project implements the DAO (Data Access Object) pattern to demonstrate decoupled database logic in Java. All this in a user-friendly codeline for easy best understanding.
 
 ````
