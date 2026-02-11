@@ -7,6 +7,10 @@ package apache.projebac1.crud;
 import java.awt.BorderLayout;
 import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import application.dao.IClientDAO;
+import application.dao.ClientMapDAO;
+import application.domain.Client;
 
 /**
  *
@@ -15,12 +19,15 @@ import javax.swing.JOptionPane;
 public class MainJFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainJFrame.class.getName());
+    private DefaultTableModel model = new DefaultTableModel();
+    private IClientDAO clientDAO = new ClientMapDAO();
 
     /**
      * Creates new form MainJFrame
      */
     public MainJFrame() {
         initComponents();
+        initCustomComponents();
     }
 
     /**
@@ -32,11 +39,82 @@ public class MainJFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblName = new javax.swing.JLabel();
+        txtName = new javax.swing.JTextField();
+        lblCPF = new javax.swing.JLabel();
+        txtCPF = new javax.swing.JTextField();
+        lblPhone = new javax.swing.JLabel();
+        txtPhone = new javax.swing.JTextField();
+        lblAddress = new javax.swing.JLabel();
+        txtAddress = new javax.swing.JTextField();
+        lblNumAddress = new javax.swing.JLabel();
+        txtNumAddress = new javax.swing.JTextField();
+        lblCity = new javax.swing.JLabel();
+        txtCity = new javax.swing.JTextField();
+        lblState = new javax.swing.JLabel();
+        txtState = new javax.swing.JTextField();
+        btnSave = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        clientsSheet = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         menuExit = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(720, 800));
+
+        lblName.setText("Name:");
+
+        txtName.addActionListener(this::txtNameActionPerformed);
+
+        lblCPF.setText("CPF:");
+
+        lblPhone.setText("Phone:");
+
+        txtPhone.addActionListener(this::txtPhoneActionPerformed);
+
+        lblAddress.setText("Address:");
+
+        lblNumAddress.setText("Number:");
+
+        lblCity.setText("City:");
+
+        txtCity.addActionListener(this::txtCityActionPerformed);
+
+        lblState.setText("State:");
+
+        btnSave.setText("Save");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
+
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
+        btnDelete.setText("Delete");
+        btnDelete.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
+        jScrollPane1.setMaximumSize(new java.awt.Dimension(640, 480));
+
+        clientsSheet.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        clientsSheet.setMaximumSize(new java.awt.Dimension(640, 80));
+        clientsSheet.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                clientsSheetMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(clientsSheet);
 
         jMenu1.setText("Painel");
 
@@ -52,11 +130,84 @@ public class MainJFrame extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnSave)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnUpdate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnDelete))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblName)
+                        .addGap(18, 18, 18)
+                        .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 552, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblAddress)
+                            .addComponent(lblCPF)
+                            .addComponent(lblCity))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(txtCity, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(30, 30, 30)
+                                .addComponent(lblState)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtState, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txtCPF, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(lblPhone))
+                                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtPhone))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(31, 31, 31)
+                                        .addComponent(lblNumAddress)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtNumAddress)))))))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 276, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblName)
+                    .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPhone)
+                    .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCPF)
+                    .addComponent(txtCPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblAddress)
+                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNumAddress)
+                    .addComponent(txtNumAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCity)
+                    .addComponent(txtCity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblState)
+                    .addComponent(txtState, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDelete)
+                    .addComponent(btnUpdate))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 268, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -71,6 +222,134 @@ public class MainJFrame extends javax.swing.JFrame {
             System.exit(0);
         }
     }//GEN-LAST:event_menuExitActionPerformed
+
+    private void txtNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNameActionPerformed
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        String name = txtName.getText();
+        String cpf = txtCPF.getText();
+        String phone = txtPhone.getText();
+        String address = txtAddress.getText();
+        String number = txtNumAddress.getText();
+        String city = txtCity.getText();
+        String state = txtState.getText();
+        
+        if(!isFlled(name, cpf, phone, address, number, city, state)) {
+            JOptionPane.showMessageDialog(null, "There are missing informations.","Warning", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        Client client = new Client(name, cpf, phone, address, number, city, state);
+        Boolean isRegistered = this.clientDAO.create(client);
+        
+        if(isRegistered) {
+            model.addRow(new Object[]{
+                client.getName(), client.getCPF(), client.getPhone(),
+                client.getAddress(), client.getNumAddress(), client.getCity(), client.getState()
+            });
+            clearFields();
+        } else {
+            JOptionPane.showMessageDialog(null,
+                    "The client is already registered. Check: " + client.getCPF(),
+                    "ERROR", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        JOptionPane.showMessageDialog(null, "User " + name + " registered!","Success", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void txtPhoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhoneActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPhoneActionPerformed
+
+    private void txtCityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCityActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCityActionPerformed
+
+    private void clientsSheetMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_clientsSheetMouseClicked
+        int selectedRow = clientsSheet.getSelectedRow();
+        Long cpf = (Long) clientsSheet.getValueAt(selectedRow, 1);
+        
+        Client client = this.clientDAO.read(cpf);
+        
+        txtName.setText(client.getName());
+        txtCPF.setText(client.getCPF().toString());
+        txtPhone.setText(client.getPhone().toString());
+        txtAddress.setText(client.getAddress());
+        txtNumAddress.setText(client.getNumAddress().toString());
+        txtCity.setText(client.getCity());
+        txtState.setText(client.getState());
+        
+        /*
+        if (client != null) {
+            txtName.setText(client.getName());
+            txtCPF.setText(client.getCPF().toString());
+            txtPhone.setText(client.getPhone().toString());
+            txtAddress.setText(client.getAddress());
+            txtNumAddress.setText(client.getNumAddress().toString());
+            txtCity.setText(client.getCity());
+            txtState.setText(client.getState());
+        }*/
+    }//GEN-LAST:event_clientsSheetMouseClicked
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        int selectedRow = clientsSheet.getSelectedRow();
+        
+        if (selectedRow !=-1) {
+            
+            int result = JOptionPane.showConfirmDialog(this,"Are you sure you want delete this client?", "WARNING",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE);
+            
+            if(result == JOptionPane.YES_OPTION){
+                
+                Long cpf = (Long) clientsSheet.getValueAt(selectedRow, 1);
+                ((javax.swing.table.DefaultTableModel) clientsSheet.getModel()).removeRow(selectedRow);
+                
+                clearFields();
+                JOptionPane.showMessageDialog(null, "Client deleted with success.", "Success", JOptionPane.INFORMATION_MESSAGE);
+                
+            } else {
+                JOptionPane.showMessageDialog(null, "There'' no client selected.", "ERROR", JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
+        
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        int selectedRow = clientsSheet.getSelectedRow();
+        
+        if (selectedRow !=-1) {
+            Long cpf = (Long) clientsSheet.getValueAt(selectedRow, 1);
+            String name = txtName.getText();
+            String phone = txtPhone.getText();
+            String address = txtAddress.getText();
+            String number = txtNumAddress.getText();
+            String city = txtCity.getText();
+            String state = txtState.getText();
+            
+            if(!isFlled(name, cpf.toString(), phone, address, number, city, state)) {
+            JOptionPane.showMessageDialog(null, "There are missing informations.","Warning", JOptionPane.INFORMATION_MESSAGE);
+            return;
+            }
+            
+            Client newClient = new Client(name, cpf.toString(), phone, address, number, city, state);
+            this.clientDAO.update(newClient);
+            
+            ((javax.swing.table.DefaultTableModel) clientsSheet.getModel()).removeRow(selectedRow);
+            model.addRow(new Object[]{
+                newClient.getName(), newClient.getCPF(), newClient.getPhone(),
+                newClient.getAddress(), newClient.getNumAddress(), newClient.getCity(), newClient.getState()
+            });
+            JOptionPane.showMessageDialog(null, "Client data updated!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            clearFields();
+
+        } else {
+            JOptionPane.showMessageDialog(null, "There's no client selected", "ERROR", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }//GEN-LAST:event_btnUpdateActionPerformed
 
     /**
      * @param args the command line arguments
@@ -98,8 +377,58 @@ public class MainJFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSave;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JTable clientsSheet;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblCPF;
+    private javax.swing.JLabel lblCity;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblNumAddress;
+    private javax.swing.JLabel lblPhone;
+    private javax.swing.JLabel lblState;
     private javax.swing.JMenuItem menuExit;
+    private javax.swing.JTextField txtAddress;
+    private javax.swing.JTextField txtCPF;
+    private javax.swing.JTextField txtCity;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtNumAddress;
+    private javax.swing.JTextField txtPhone;
+    private javax.swing.JTextField txtState;
     // End of variables declaration//GEN-END:variables
+
+    private boolean isFlled(String ...fields) {
+        for (String field : fields){
+            if(fields == null || "".equals(field)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void initCustomComponents() {
+        model.addColumn("Name");
+        model.addColumn("CPF");
+        model.addColumn("Phone");
+        model.addColumn("Address");
+        model.addColumn("Number");
+        model.addColumn("City");
+        model.addColumn("State");
+        
+        clientsSheet.setModel(model);
+    }
+
+    private void clearFields() {
+        txtName.setText("");
+        txtCPF.setText("");
+        txtPhone.setText("");
+        txtAddress.setText("");
+        txtNumAddress.setText("");
+        txtCity.setText("");
+        txtState.setText("");
+    }
 }
